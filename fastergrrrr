@@ -1,0 +1,32 @@
+const { Client, GatewayIntentBits } = require('discord.js');
+
+const client = new Client({
+    intents: [
+        GatewayIntentBits.Guilds,
+        GatewayIntentBits.GuildMessages,
+        GatewayIntentBits.MessageContent
+    ]
+});
+
+// Mlli l-bot ikhoune khdam
+client.once('ready', () => {
+    console.log(`Nadi! L-bot khdam b smyt ${client.user.tag}`);
+});
+
+// Mlli chi 7edd i-sifet messaj f l-server
+client.on('messageCreate', (message) => {
+    if (message.author.bot) return; // Ila kān bot akhor ma idir walo
+
+    // Amr 1: l-user ktab ping
+    if (message.content.toLowerCase() === 'ping') {
+        message.reply('pong! 🏓');
+    }
+    
+    // Amr 2: l-user ktab salam
+    if (message.content.toLowerCase() === 'salam' || message.content === 'سلام') {
+        message.reply('وعليكم السلام! مرحبا بك f l-server 👋');
+    }
+});
+
+// T-connecta b l-Token li mkhb3 f Render
+client.login(process.env.DISCORD_TOKEN);
